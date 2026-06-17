@@ -39,12 +39,12 @@ class Dashboard extends Component
             ->whereYear('tanggal', $this->tahun)
             ->whereMonth('tanggal', $this->bulan);
 
-        if (!Auth::user()->hasRole('admin')) {
-            $pegawai = Pegawai::where('id_pegawai', Auth::id())->first();
-            if ($pegawai) {
-                $query->where('id_pegawai', $pegawai->id_pegawai);
-            }
-        }
+        // if (!Auth::user()->hasRole('admin')) {
+        //     $pegawai = Pegawai::where('id_pegawai', Auth::id())->first();
+        //     if ($pegawai) {
+        //         $query->where('id_pegawai', $pegawai->id_pegawai);
+        //     }
+        // }
 
         $data = $query->select(
             DB::raw('SUM(terlambat_menit) as total_terlambat'),
@@ -72,9 +72,9 @@ class Dashboard extends Component
     {
         $pegawai = Pegawai::with('jabatan');
 
-        if (!Auth::user()->hasRole('admin')) {
-            $pegawai = $pegawai->where('id_pegawai', Auth::id());
-        }
+        // if (!Auth::user()->hasRole('admin')) {
+        //     $pegawai = $pegawai->where('id_pegawai', Auth::id());
+        // }
 
         return $pegawai->get()->map(function ($p) {
             $presensi = Presensi::where('id_pegawai', $p->id_pegawai)
