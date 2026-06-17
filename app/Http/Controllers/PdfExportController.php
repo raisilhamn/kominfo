@@ -92,9 +92,23 @@ class PdfExportController extends Controller
         return $this->output($pdf, 'data-jabatan.pdf');
     }
 
-    public function pegawai()
+    public function pegawai(Request $request)
     {
-        $data = Pegawai::with('jabatan')->orderByRaw("CASE gelar WHEN 'SMA' THEN 1 WHEN 'D3' THEN 2 WHEN 'S1' THEN 3 WHEN 'S2' THEN 4 END")->get();
+        $q = Pegawai::with('jabatan');
+        if ($request->query('q')) {
+            $q->where(function ($q) use ($request) {
+                $q->where('nama', 'ilike', "%{$request->query('q')}%")
+                  ->orWhere('gelar', 'ilike', "%{$request->query('q')}%");
+            });
+        }
+        if ($request->query('g')) {
+            $q->where('gelar', $request->query('g'));
+        }
+        if ($request->query('j')) {
+            $q->where('id_jabatan', $request->query('j'));
+        }
+        $q->orderByRaw("CASE gelar WHEN 'SMA' THEN 1 WHEN 'D3' THEN 2 WHEN 'S1' THEN 3 WHEN 'S2' THEN 4 END");
+        $data = $q->get();
         $pdf = new FPDF('P', 'mm', 'A4');
         $pdf->AddPage();
         $this->header($pdf, 'DATA PEGAWAI');
@@ -108,6 +122,18 @@ class PdfExportController extends Controller
     public function presensi(Request $request)
     {
         $query = Presensi::with('pegawai.jabatan')->orderByDesc('tanggal');
+        if ($request->query('q')) {
+            $query->whereHas('pegawai', fn ($q) => $q->where('nama', 'ilike', "%{$request->query('q')}%"));
+        }
+        if ($request->query('s')) {
+            $query->where('status_hadir', $request->query('s'));
+        }
+        if ($request->query('p')) {
+            $query->where('id_pegawai', $request->query('p'));
+        }
+        if ($request->query('d')) {
+            $query->whereDate('tanggal', $request->query('d'));
+        }
         if ($request->query('bulan')) {
             $query->whereMonth('tanggal', $request->query('bulan'));
         }

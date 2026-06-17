@@ -22,17 +22,26 @@ class ExcelController extends Controller
         return response()->download($path)->deleteFileAfterSend(true);
     }
 
-    public function pegawai()
+    public function pegawai(Request $request)
     {
-        $path = (new ExcelExport)->pegawai();
+        $path = (new ExcelExport)->pegawai(
+            $request->query('q'),
+            $request->query('g'),
+            $request->query('j')
+        );
         return response()->download($path)->deleteFileAfterSend(true);
     }
 
     public function presensi(Request $request)
     {
-        $bulan = $request->query('bulan') ? (int) $request->query('bulan') : null;
-        $tahun = $request->query('tahun') ? (int) $request->query('tahun') : null;
-        $path = (new ExcelExport)->presensi($bulan, $tahun);
+        $path = (new ExcelExport)->presensi(
+            $request->query('q'),
+            $request->query('s'),
+            $request->query('p'),
+            $request->query('d'),
+            $request->query('bulan') ? (int) $request->query('bulan') : null,
+            $request->query('tahun') ? (int) $request->query('tahun') : null
+        );
         return response()->download($path)->deleteFileAfterSend(true);
     }
 }
