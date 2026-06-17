@@ -1,41 +1,5 @@
 # PT Maju Jaya Teknologi — Aplikasi Management Pegawai & Penggajian
 
-## Struktur Database
-
-### Tabel `jabatan`
-
-| Kolom | Tipe | Keterangan |
-|-------|------|------------|
-| `id_jabatan` | BIGINT PK | Auto increment |
-| `nama_jabatan` | VARCHAR(100) | Nama jabatan |
-| `gaji_pokok` | DECIMAL(12,2) | Gaji pokok per bulan |
-
-### Tabel `pegawai`
-
-| Kolom | Tipe | Keterangan |
-|-------|------|------------|
-| `id_pegawai` | BIGINT PK | Auto increment |
-| `nama` | VARCHAR(150) | Nama lengkap |
-| `gelar` | VARCHAR(20) | SMA / D3 / S1 / S2 |
-| `id_jabatan` | BIGINT FK | → `jabatan.id_jabatan` |
-| `user_id` | BIGINT FK nullable | → `users.id` |
-
-### Tabel `presensi`
-
-| Kolom | Tipe | Keterangan |
-|-------|------|------------|
-| `id_presensi` | BIGINT PK | Auto increment |
-| `id_pegawai` | BIGINT FK | → `pegawai.id_pegawai` |
-| `tanggal` | DATE | Tanggal presensi |
-| `status_hadir` | ENUM('hadir','alpa') | Status kehadiran |
-| `jam_masuk` | TIME nullable | Jam masuk |
-| `jam_keluar` | TIME nullable | Jam pulang |
-| `jam_masuk_normal` | TIME | Default `09:00:00` |
-| `jam_keluar_normal` | TIME | Default `17:00:00` |
-| `terlambat_menit` | INT | Menit keterlambatan |
-| `lembur_menit` | INT | Menit lembur |
-
----
 
 ## Soal 1  Sorting Pegawai Berdasarkan Gelar Pendidikan
 
