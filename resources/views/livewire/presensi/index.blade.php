@@ -2,8 +2,8 @@
     <div class="flex items-center justify-between mb-6">
         <div><h1 class="text-2xl font-bold text-gray-900">Data Presensi</h1><p class="text-sm text-gray-500 mt-1">Presensi harian pegawai</p></div>
         <div class="flex items-center gap-2">
-            <a href="{{ route('pdf.presensi') }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg> PDF</a>
-            <a href="{{ route('excel.presensi') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-green-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Excel</a>
+            <a href="{{ route('pdf.presensi', request()->only(['q', 's', 'p', 'd'])) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg> PDF</a>
+            <a href="{{ route('excel.presensi', request()->only(['q', 's', 'p', 'd'])) }}" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-green-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Excel</a>
             <button wire:click="openTambah" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">+ Tambah</button>
         </div>
     </div>
@@ -44,24 +44,27 @@
                 @csrf @if($editId) @method('PUT') @endif
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Pegawai</label>
-                        <select name="id_pegawai" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        <label class="block text-sm font-medium text-gray-700">Pegawai <span class="text-red-500">*</span></label>
+                        <select name="id_pegawai" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
                             <option value="">Pilih</option>
                             @foreach($this->pegawaiList as $p)
                                 <option value="{{ $p->id_pegawai }}" {{ $formPegawai == $p->id_pegawai ? 'selected' : '' }}>{{ $p->nama }} ({{ $p->jabatan->nama_jabatan ?? '-' }})</option>
                             @endforeach
                         </select>
+                        @error('id_pegawai') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Tanggal</label>
-                        <input name="tanggal" type="date" value="{{ $formTanggal ?: old('tanggal') }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        <label class="block text-sm font-medium text-gray-700">Tanggal <span class="text-red-500">*</span></label>
+                        <input name="tanggal" type="date" value="{{ $formTanggal ?: old('tanggal') }}" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        @error('tanggal') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Status</label>
-                        <select name="status_hadir" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        <label class="block text-sm font-medium text-gray-700">Status <span class="text-red-500">*</span></label>
+                        <select name="status_hadir" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
                             <option value="hadir" {{ $formStatus == 'hadir' ? 'selected' : '' }}>Hadir</option>
                             <option value="alpa" {{ $formStatus == 'alpa' ? 'selected' : '' }}>Alpa</option>
                         </select>
+                        @error('status_hadir') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Jam Normal Masuk</label>

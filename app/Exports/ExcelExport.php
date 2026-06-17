@@ -47,20 +47,34 @@ class ExcelExport
         });
     }
 
-    public function pegawai(): string
+    public function pegawai(?string $search = null, ?string $gelar = null, ?int $jabatan = null): string
     {
-        return $this->generate('pegawai', ['ID', 'Nama', 'Gelar', 'Jabatan'], function ($writer) {
-            $data = Pegawai::with('jabatan')->orderByRaw("CASE gelar WHEN 'SMA' THEN 1 WHEN 'D3' THEN 2 WHEN 'S1' THEN 3 WHEN 'S2' THEN 4 END")->get();
-            foreach ($data as $p) {
+        return $this->generate('pegawai', ['ID', 'Nama', 'Gelar', 'Jabatan'], function ($writer) use ($search, $gelar, $jabatan) {
+            $q = Pegawai::with('jabatan');
+            if ($search) {
+                $q->where(function ($q) use ($search) {
+                    $q->where('nama', 'ilike', "%{$search}%")->orWhere('gelar', 'ilike', "%{$search}%");
+                });
+            }
+            if ($gelar) $q->where('gelar', $gelar);
+            if ($jabatan) $q->where('id_jabatan', $jabatan);
+            $q->orderByRaw("CASE gelar WHEN 'SMA' THEN 1 WHEN 'D3' THEN 2 WHEN 'S1' THEN 3 WHEN 'S2' THEN 4 END");
+            foreach ($q->get() as $p) {
                 $writer->addRow(Row::fromValues([$p->id_pegawai, $p->nama, $p->gelar, $p->jabatan?->nama_jabatan ?? '-']));
             }
         });
     }
 
-    public function presensi(?int $bulan, ?int $tahun): string
+    public function presensi(?string $search = null, ?string $status = null, ?int $pegawaiId = null, ?string $date = null, ?int $bulan = null, ?int $tahun = null): string
     {
-        return $this->generate('presensi', ['Pegawai', 'Tanggal', 'Status', 'Masuk', 'Keluar', 'Telat(menit)', 'Lembur(menit)'], function ($writer) use ($bulan, $tahun) {
+        return $this->generate('presensi', ['Pegawai', 'Tanggal', 'Status', 'Masuk', 'Keluar', 'Telat(menit)', 'Lembur(menit)'], function ($writer) use ($search, $status, $pegawaiId, $date, $bulan, $tahun) {
             $q = Presensi::with('pegawai');
+            if ($search) {
+                $q->whereHas('pegawai', fn ($q) => $q->where('nama', 'ilike', "%{$search}%"));
+            }
+            if ($status) $q->where('status_hadir', $status);
+            if ($pegawaiId) $q->where('id_pegawai', $pegawaiId);
+            if ($date) $q->whereDate('tanggal', $date);
             if ($bulan) $q->whereMonth('tanggal', $bulan);
             if ($tahun) $q->whereYear('tanggal', $tahun);
             $q->orderByDesc('tanggal');

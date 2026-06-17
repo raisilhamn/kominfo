@@ -31,12 +31,14 @@
             <form method="POST" action="{{ $editId ? route('jabatan.update', $editId) : route('jabatan.store') }}" class="space-y-4">
                 @csrf @if($editId) @method('PUT') @endif
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Nama Jabatan</label>
-                    <input name="nama_jabatan" value="{{ $formNama ?: old('nama_jabatan') }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-gray-700">Nama Jabatan <span class="text-red-500">*</span></label>
+                    <input name="nama_jabatan" value="{{ $formNama ?: old('nama_jabatan') }}" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    @error('nama_jabatan') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Gaji Pokok</label>
-                    <input name="gaji_pokok" type="number" step="0.01" value="{{ $formGaji ?: old('gaji_pokok') }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-gray-700">Gaji Pokok <span class="text-red-500">*</span></label>
+                    <input name="gaji_pokok" type="number" step="0.01" value="{{ $formGaji ?: old('gaji_pokok') }}" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    @error('gaji_pokok') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div class="flex gap-3 pt-2">
                     <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Simpan</button>

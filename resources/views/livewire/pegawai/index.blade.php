@@ -5,8 +5,8 @@
             <p class="text-sm text-gray-500 mt-1">Master data pegawai</p>
         </div>
         <div class="flex items-center gap-2">
-            <a href="{{ route('pdf.pegawai') }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg> PDF</a>
-            <a href="{{ route('excel.pegawai') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-green-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Excel</a>
+            <a href="{{ route('pdf.pegawai', request()->only(['q', 'g', 'j'])) }}" target="_blank" class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-rose-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg> PDF</a>
+            <a href="{{ route('excel.pegawai', request()->only(['q', 'g', 'j'])) }}" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-green-500 transition-colors"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Excel</a>
             @role('admin')
             <button wire:click="openTambah" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors">+ Tambah</button>
             @endrole
@@ -49,26 +49,30 @@
                 @method('PUT')
                 @endif
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Nama</label>
-                    <input name="nama" value="{{ $formNama ?: old('nama') }}" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-gray-700">Nama <span class="text-red-500">*</span></label>
+                    <input name="nama" value="{{ $formNama ?: old('nama') }}" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    @error('nama') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Gelar</label>
-                    <select name="gelar" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-gray-700">Gelar <span class="text-red-500">*</span></label>
+                    <select name="gelar" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                        <option value="">Pilih</option>
                         <option value="SMA" {{ $formGelar == 'SMA' ? 'selected' : '' }}>SMA</option>
                         <option value="D3" {{ $formGelar == 'D3' ? 'selected' : '' }}>D3</option>
                         <option value="S1" {{ $formGelar == 'S1' ? 'selected' : '' }}>S1</option>
                         <option value="S2" {{ $formGelar == 'S2' ? 'selected' : '' }}>S2</option>
                     </select>
+                    @error('gelar') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Jabatan</label>
-                    <select name="id_jabatan" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                    <label class="block text-sm font-medium text-gray-700">Jabatan <span class="text-red-500">*</span></label>
+                    <select name="id_jabatan" required class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
                         <option value="">Pilih</option>
                         @foreach($this->jabatanList as $j)
                         <option value="{{ $j->id_jabatan }}" {{ $formIdJabatan == $j->id_jabatan ? 'selected' : '' }}>{{ $j->nama_jabatan }}</option>
                         @endforeach
                     </select>
+                    @error('id_jabatan') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
                 <div class="flex gap-3 pt-2">
                     <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-colors">Simpan</button>

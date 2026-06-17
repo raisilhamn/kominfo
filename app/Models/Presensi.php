@@ -36,7 +36,7 @@ class Presensi extends Model
     public static function hitungTerlambat($jamMasuk, $jamNormal): int
     {
         if (!$jamMasuk || !$jamNormal) return 0;
-        $masuk = strtotime($jamMasuk);
+        $masuk = strtotime($jamMasuk); // timestap format
         $normal = strtotime($jamNormal);
         return $masuk > $normal ? (int) (($masuk - $normal) / 60) : 0;
     }
