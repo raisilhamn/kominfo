@@ -1,4 +1,4 @@
-## Soal 1 — Sorting Pegawai Berdasarkan Gelar Pendidikan
+## Soal 1  Sorting Pegawai Berdasarkan Gelar Pendidikan
 
 **Query:**
 ```sql
@@ -20,9 +20,8 @@ END;
 | 1 | Andi Pratama | S1 |
 | 3 | Clara Wijaya | S2 |
 
----
 
-## Soal 2 — Hitung Total Potongan Presensi Pegawai
+## Soal 2  Hitung Total Potongan Presensi Pegawai
 
 **Query:**
 ```sql
@@ -44,9 +43,8 @@ WHERE YEAR(tanggal) = 2025 AND MONTH(tanggal) = 1;
 | Potongan Terlambat | 290 × Rp 2.000 | **Rp 580.000** |
 | **Total Potongan** | Rp 300.000 + Rp 580.000 | **Rp 880.000** |
 
----
 
-## Soal 3 — Hitung Total Lembur Pegawai
+## Soal 3  Hitung Total Lembur Pegawai
 
 **Query:**
 ```sql
@@ -61,7 +59,6 @@ WHERE YEAR(tanggal) = 2025 AND MONTH(tanggal) = 1;
 | Total Lembur | 435 menit | 435 |
 | **Total Lembur (Rp)** | 435 × Rp 1.000 | **Rp 435.000** |
 
----
 
 ## Soal 4 — Hitung Gaji Bersih Pegawai
 
@@ -119,5 +116,3 @@ ORDER BY CASE p.gelar WHEN 'SMA' THEN 1 WHEN 'D3' THEN 2 WHEN 'S1' THEN 3 WHEN '
 | Clara Wijaya | 1 | 40 | 150 | Rp 100.000 | Rp 80.000 | Rp 180.000 | Rp 150.000 | **Rp 5.970.000** |
 
 **Rumus:** `Gaji Bersih = Gaji Pokok - Total Potongan + Total Lembur`
-
----
